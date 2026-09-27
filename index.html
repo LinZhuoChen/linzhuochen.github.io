@@ -72,7 +72,7 @@
             <div class="bio-content">
               <p>
                 I am a <strong>PhD candidate</strong> at <a href="https://www.nju.edu.cn/">Nanjing University</a>,
-                supervised by <a href="https://yoyo000.github.io/">Prof. Yao Yao</a> in <a href="https://3dvv.github.io/">3DV-lab</a>.
+                supervised by <a href="https://yoyo000.github.io/">Prof. Yao Yao</a> in NJU-PIL.
                 I am also a member of <a href="https://cite.nju.edu.cn/">CITE lab</a>,
                 working closely with <a href="https://shenqiu.njucite.cn/">Prof. Qiu Shen</a>
                 and <a href="https://cite.nju.edu.cn/People/Faculty/20190621/i5054.html">Prof. Xun Cao</a>.
@@ -88,7 +88,6 @@
               <h3 class="interests-heading">Interests</h3>
               <ul class="interests-list">
                 <li>3D Foundation Models</li>
-                <li>World Models</li>
               </ul>
             </div>
           </div>
@@ -132,7 +131,7 @@
                 <a href="./gct.pdf">
                   <i class="fa fa-file-lines" aria-hidden="true"></i> Conference PDF
                 </a>
-                <a href="https://github.com/Robbyant/lingbot-map/blob/main/lingbot-map_paper.pdf">
+                <a href="https://arxiv.org/abs/2604.14141">
                   <i class="fa fa-file-lines" aria-hidden="true"></i> Technical Report PDF
                 </a>
                 <a href="https://technology.robbyant.com/lingbot-map">
@@ -373,20 +372,16 @@
 
     <!-- BibTeX Copy Script -->
     <script>
-      const bibtexEntries = Object.freeze({
-        'lingbotmap-conference': `@inproceedings{chen2026geometric,
-  title={Geometric Context Transformer for Streaming 3D Reconstruction},
-  author={Chen, Lin-Zhuo and Gao, Jian and Zhang, Shangzhan and Chen, Yihang and Xue, Nan and Wang, Jianyuan and Rupprecht, Christian and Cao, Xun and Zhu, Xing and Shen, Yujun and Yao, Yao and Xu, Yinghao},
-  booktitle={European Conference on Computer Vision},
-  year={2026}
-}`,
-        'lingbotmap-report': `@misc{chen2026geometric,
+      // TODO: switch the conference entry to the ECCV 2026 BibTeX once proceedings are out.
+      const lingbotMapBibtex = `@article{chen2026lingbotmap,
   title={LingBot-Map: Geometric Context Transformer for Streaming 3D Reconstruction},
   author={Chen, Lin-Zhuo and Gao, Jian and Zhang, Shangzhan and Chen, Yihang and Cheng, Ka Leong and Sun, Yipengjing and Hu, Liangxiao and Xue, Nan and Zhu, Xing and Shen, Yujun and Yao, Yao and Xu, Yinghao},
-  howpublished={Technical Report},
-  url={https://github.com/Robbyant/lingbot-map/blob/main/lingbot-map_paper.pdf},
+  journal={arXiv preprint arXiv:2604.14141},
   year={2026}
-}`,
+}`;
+      const bibtexEntries = Object.freeze({
+        'lingbotmap-conference': lingbotMapBibtex,
+        'lingbotmap-report': lingbotMapBibtex,
         svid2025: `@article{wang2025spatialvid,
   title={Spatialvid: A large-scale video dataset with spatial annotations},
   author={Wang, Jiahao and Yuan, Yufeng and Zheng, Rujie and Lin, Youtian and Gao, Jian and Chen, Lin-Zhuo and Bao, Yajie and Zhang, Yi and Zeng, Chang and Zhou, Yanxi and others},
