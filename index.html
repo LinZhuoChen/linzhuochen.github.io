@@ -97,222 +97,339 @@
         <h1 id="publications" class="reveal">Publications</h1>
         <p class="pub-note">* denotes equal contribution, † corresponding author</p>
 
-        <div class="publications-container">
-          <div class="publication focus reveal" id="lingbotmap2026">
-            <div class="pub-image">
-              <img src="./images/lingbot-map/teaser_cropped.png" alt="LingBot-Map">
+        <nav class="pub-group-nav reveal" aria-label="Research lines">
+          <a href="#line-streaming">LingBot-Map <span class="pub-group-nav__count">3</span></a>
+          <a href="#line-gaussians">3D Gaussians <span class="pub-group-nav__count">2</span></a>
+          <a href="#line-segmentation">Spatial Semantics <span class="pub-group-nav__count">2</span></a>
+          <a href="#line-video">Video for 3D <span class="pub-group-nav__count">2</span></a>
+        </nav>
+
+        <section class="pub-group pub-group--featured" id="line-streaming" aria-labelledby="line-streaming-title">
+          <div class="pub-group__header reveal">
+            <div class="pub-group__text">
+              <div class="pub-group__eyebrow">Research line &middot; 3 works</div>
+              <h2 class="pub-group__title" id="line-streaming-title">LingBot-Map series: Streaming 3D Reconstruction</h2>
+              <p class="pub-group__desc">A line of geometric foundation models that reconstruct the world as it streams in. LingBot-Map predicts camera poses and dense geometry from incoming RGB frames, and its successor adds geometric context reconsolidation so drift is corrected inside the model. Map2SLAM is a SLAM harness system for the LingBot-Map model: the frozen model serves as its geometry engine for real-time tracking, loop closure and trajectory correction.</p>
             </div>
-            <div class="pub-content">
-              <div class="pub-title">LingBot-Map: Geometric Context Transformer for Streaming 3D Reconstruction</div>
-              <div class="pub-links pub-versions" role="group" aria-label="LingBot-Map publication version">
-                <button type="button" aria-pressed="true" aria-controls="lingbotmap-conference" data-version="lingbotmap-conference">Conference</button>
-                <button type="button" aria-pressed="false" aria-controls="lingbotmap-report" data-version="lingbotmap-report">Technical Report</button>
+            <div class="pub-group__media">
+              <video src="./images/lingbot-map-v2/series.mp4" poster="./images/lingbot-map-v2/series.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Streaming reconstruction of a large urban scene with loop correction"></video>
+            </div>
+          </div>
+          <div class="publications-container">
+            <div class="publication focus reveal" id="lingbotmapv2">
+              <div class="pub-image pub-image--video">
+                <video src="./images/lingbot-map-v2/teaser.mp4" poster="./images/lingbot-map-v2/poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Reconsolidatable Streaming 3D Reconstruction demo"></video>
               </div>
-              <div aria-live="polite">
-                <div id="lingbotmap-conference">
-                  <div class="pub-authors">
-                    <u>Lin-Zhuo Chen*</u>, Jian Gao*, Shangzhan Zhang*, Yihang Chen, Nan Xue, Jianyuan Wang, Christian Rupprecht, Xun Cao, Xing Zhu, Yujun Shen, Yao Yao†, Yinghao Xu†
+              <div class="pub-content">
+                <div class="pub-title">Reconsolidatable Streaming 3D Reconstruction</div>
+                <div class="pub-authors">
+                  Yihang Chen*, <u>Lin-Zhuo Chen*</u>, Jian Gao*, Jiacheng Dong*, Yao Yao, Nan Xue, Xing Zhu, Yujun Shen, Yinghao Xu†
+                </div>
+                <div class="pub-venue"><span class="venue-tag venue-tag--preprint">Technical Report 2026</span></div>
+                <div class="pub-links">
+                  <a href="https://github.com/Robbyant/lingbot-map-v2/blob/main/docs/lingbot-map-v2_paper.pdf">
+                    <i class="fa fa-file-lines" aria-hidden="true"></i> PDF
+                  </a>
+                  <a href="https://technology.robbyant.com/lingbot-map-v2">
+                    <i class="fas fa-home" aria-hidden="true"></i> Project
+                  </a>
+                  <a href="https://github.com/Robbyant/lingbot-map-v2">
+                    <i class="fa fa-github" aria-hidden="true"></i> Code
+                    <span class="gh-stars" data-repo="Robbyant/lingbot-map-v2" aria-label="263 GitHub stars"><i class="fa fa-star" aria-hidden="true"></i><span class="gh-stars__count">263</span></span>
+                  </a>
+                  <a href="https://huggingface.co/collections/robbyant/lingbot-map-v2">
+                    <i class="fa fa-cube" aria-hidden="true"></i> Model
+                  </a>
+                  <button type="button" class="bibtex-copy" data-bibtex-key="lingbotmapv2" aria-label="Copy BibTeX for Reconsolidatable Streaming 3D Reconstruction">
+                    <i class="fa fa-copy" aria-hidden="true"></i> <span aria-live="polite">BibTeX</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="publication focus reveal" id="lingbotmap2026">
+              <div class="pub-image">
+                <img src="./images/lingbot-map/teaser_cropped.png" alt="LingBot-Map">
+              </div>
+              <div class="pub-content">
+                <div class="pub-title">LingBot-Map: Geometric Context Transformer for Streaming 3D Reconstruction</div>
+                <div class="pub-links pub-versions" role="group" aria-label="LingBot-Map publication version">
+                  <button type="button" aria-pressed="true" aria-controls="lingbotmap-conference" data-version="lingbotmap-conference">Conference</button>
+                  <button type="button" aria-pressed="false" aria-controls="lingbotmap-report" data-version="lingbotmap-report">Technical Report</button>
+                </div>
+                <div aria-live="polite">
+                  <div id="lingbotmap-conference">
+                    <div class="pub-authors">
+                      <u>Lin-Zhuo Chen*</u>, Jian Gao*, Shangzhan Zhang*, Yihang Chen, Nan Xue, Jianyuan Wang, Christian Rupprecht, Xun Cao, Xing Zhu, Yujun Shen, Yao Yao†, Yinghao Xu†
+                    </div>
+                    <div class="pub-venue">
+                      <span class="venue-tag">ECCV 2026</span>
+                      <span class="venue-tag venue-tag--honor">Oral (Long)</span>
+                      <span class="venue-tag venue-tag--best"><i class="fa fa-trophy" aria-hidden="true"></i> Best Paper Candidate</span>
+                      <span class="venue-note">10 / 10,473 = 0.095%</span>
+                    </div>
                   </div>
-                  <div class="pub-venue">
-                    <span class="venue-tag">ECCV 2026</span>
-                    <span class="venue-tag venue-tag--honor">Oral (Long)</span>
-                    <span class="venue-tag venue-tag--honor"><i class="fa fa-trophy" aria-hidden="true"></i> Best Paper Candidate</span>
-                    <span class="venue-note">10 / 10,473 = 0.095%</span>
+                  <div id="lingbotmap-report" hidden>
+                    <div class="pub-authors">
+                      <u>Lin-Zhuo Chen*</u>, Jian Gao*, Shangzhan Zhang*, Yihang Chen, Ka Leong Cheng, Yipengjing Sun, Liangxiao Hu, Nan Xue, Xing Zhu, Yujun Shen, Yao Yao†, Yinghao Xu†‡
+                    </div>
+                    <div class="pub-venue"><span class="venue-tag venue-tag--preprint">Technical Report 2026</span></div>
                   </div>
                 </div>
-                <div id="lingbotmap-report" hidden>
-                  <div class="pub-authors">
-                    <u>Lin-Zhuo Chen*</u>, Jian Gao*, Shangzhan Zhang*, Yihang Chen, Ka Leong Cheng, Yipengjing Sun, Liangxiao Hu, Nan Xue, Xing Zhu, Yujun Shen, Yao Yao†, Yinghao Xu†‡
-                  </div>
-                  <div class="pub-venue"><span class="venue-tag venue-tag--preprint">Technical Report 2026</span></div>
+                <div class="pub-links">
+                  <a href="./gct.pdf">
+                    <i class="fa fa-file-lines" aria-hidden="true"></i> Conference PDF
+                  </a>
+                  <a href="https://arxiv.org/abs/2604.14141">
+                    <i class="fa fa-file-lines" aria-hidden="true"></i> Technical Report PDF
+                  </a>
+                  <a href="https://technology.robbyant.com/lingbot-map">
+                    <i class="fas fa-home" aria-hidden="true"></i> Project
+                  </a>
+                  <a href="https://github.com/Robbyant/lingbot-map">
+                    <i class="fa fa-github" aria-hidden="true"></i> Code
+                    <span class="gh-stars" data-repo="Robbyant/lingbot-map" aria-label="19145 GitHub stars"><i class="fa fa-star" aria-hidden="true"></i><span class="gh-stars__count">19.1k</span></span>
+                  </a>
+                  <a href="https://huggingface.co/robbyant/lingbot-map">
+                    <i class="fa fa-cube" aria-hidden="true"></i> Model
+                  </a>
+                  <button type="button" class="bibtex-copy" data-bibtex-key="lingbotmap-conference" aria-label="Copy BibTeX for LingBot-Map">
+                    <i class="fa fa-copy" aria-hidden="true"></i> <span aria-live="polite">BibTeX</span>
+                  </button>
                 </div>
               </div>
-              <div class="pub-links">
-                <a href="./gct.pdf">
-                  <i class="fa fa-file-lines" aria-hidden="true"></i> Conference PDF
-                </a>
-                <a href="https://arxiv.org/abs/2604.14141">
-                  <i class="fa fa-file-lines" aria-hidden="true"></i> Technical Report PDF
-                </a>
-                <a href="https://technology.robbyant.com/lingbot-map">
-                  <i class="fas fa-home" aria-hidden="true"></i> Project
-                </a>
-                <a href="https://github.com/Robbyant/lingbot-map">
-                  <i class="fa fa-github" aria-hidden="true"></i> Code
-                  <img class="gh-badge" src="https://img.shields.io/github/stars/Robbyant/lingbot-map?style=flat&amp;label=%E2%98%85&amp;labelColor=315e8a&amp;color=315e8a" alt="stars" loading="lazy">
-                </a>
-                <a href="https://huggingface.co/robbyant/lingbot-map">
-                  <i class="fa fa-cube" aria-hidden="true"></i> Model
-                </a>
-                <button type="button" class="bibtex-copy" data-bibtex-key="lingbotmap-conference" aria-label="Copy BibTeX for LingBot-Map">
-                  <i class="fa fa-copy" aria-hidden="true"></i> <span aria-live="polite">BibTeX</span>
-                </button>
-              </div>
             </div>
-          </div>
 
-          <div class="publication reveal" id="svid2025">
-            <div class="pub-image">
-              <img src="./images/svid/overview.png" alt="SpatialVID">
-            </div>
-            <div class="pub-content">
-              <div class="pub-title">SpatialVID: A Large-Scale Video Dataset with Spatial Annotations</div>
-              <div class="pub-authors">
-                Jiahao Wang*, Yufeng Yuan*, Rujie Zheng*, Youtian Lin, Jian Gao, <u>Lin-Zhuo Chen</u>, Yajie Bao, Yi Zhang, Chang Zeng, Yanxi Zhou, Xiaoxiao Long, Hao Zhu, Zhaoxiang Zhang, Xun Cao, Yao Yao†
+            <div class="publication reveal" id="map2slam2026">
+              <div class="pub-image pub-image--video">
+                <video src="./images/map2slam/teaser.mp4" poster="./images/map2slam/poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Map2SLAM trajectory on KITTI 00"></video>
               </div>
-              <div class="pub-venue"><span class="venue-tag">CVPR 2026</span></div>
-              <div class="pub-links">
-                <a href="https://arxiv.org/pdf/2509.09676">
-                  <i class="fa fa-file-lines" aria-hidden="true"></i> PDF
-                </a>
-                <a href="https://nju-3dv.github.io/projects/SpatialVID/">
-                  <i class="fas fa-home" aria-hidden="true"></i> Project
-                </a>
-                <a href="https://github.com/NJU-3DV/spatialVID">
-                  <i class="fa fa-github" aria-hidden="true"></i> Code
-                  <img class="gh-badge" src="https://img.shields.io/github/stars/NJU-3DV/spatialVID?style=flat&amp;label=%E2%98%85&amp;labelColor=315e8a&amp;color=315e8a" alt="stars" loading="lazy">
-                </a>
-                <button type="button" class="bibtex-copy" data-bibtex-key="svid2025" aria-label="Copy BibTeX for SpatialVID">
-                  <i class="fa fa-copy" aria-hidden="true"></i> <span aria-live="polite">BibTeX</span>
-                </button>
+              <div class="pub-content">
+                <div class="pub-title">Map2SLAM: From Streaming Map Prediction to Real-Time SLAM</div>
+                <div class="pub-authors">
+                  Jian Gao, <u>Lin-Zhuo Chen</u>, Yihang Chen, Jiagang Chen, Jiacheng Dong, Xun Cao, Nan Xue, Yinghao Xu†, Yao Yao†
+                </div>
+                <div class="pub-venue"><span class="venue-tag venue-tag--preprint">arXiv 2026</span></div>
+                <p class="pub-description">A SLAM harness system for the LingBot-Map model: the frozen model is the geometry engine, scheduled for real-time tracking, loop closure and online trajectory correction.</p>
+                <div class="pub-links">
+                  <a href="https://arxiv.org/abs/2611.11169">
+                    <i class="fa fa-file-lines" aria-hidden="true"></i> PDF
+                  </a>
+                  <a href="https://robbyant-research.github.io/Map2SLAM/">
+                    <i class="fas fa-home" aria-hidden="true"></i> Project
+                  </a>
+                  <a href="https://github.com/robbyant-research/Map2SLAM">
+                    <i class="fa fa-github" aria-hidden="true"></i> Code
+                    <span class="gh-stars" data-repo="robbyant-research/Map2SLAM" aria-label="30 GitHub stars"><i class="fa fa-star" aria-hidden="true"></i><span class="gh-stars__count">30</span></span>
+                  </a>
+                  <button type="button" class="bibtex-copy" data-bibtex-key="map2slam2026" aria-label="Copy BibTeX for Map2SLAM">
+                    <i class="fa fa-copy" aria-hidden="true"></i> <span aria-live="polite">BibTeX</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
+        </section>
 
-          <div class="publication reveal" id="heft2025">
-            <div class="pub-image">
-              <img src="./images/heft/teaser.jpg" alt="HeFT">
-            </div>
-            <div class="pub-content">
-              <div class="pub-title">Denoise to Track: Harnessing Video Diffusion Priors for Robust Correspondence</div>
-              <div class="pub-authors">
-                Tianyu Yuan, Yuanbo Yang, <u>Lin-Zhuo Chen</u>, Yao Yao†, Zhuzhong Qian†
-              </div>
-              <div class="pub-venue"><span class="venue-tag venue-tag--preprint">arXiv 2025</span></div>
-              <div class="pub-links">
-                <a href="https://arxiv.org/abs/2512.04619">
-                  <i class="fa fa-file-lines" aria-hidden="true"></i> PDF
-                </a>
-                <a href="https://yuantianyu177.github.io/heft_page/">
-                  <i class="fas fa-home" aria-hidden="true"></i> Project
-                </a>
-                <a href="https://github.com/yuantianyu177/heft">
-                  <i class="fa fa-github" aria-hidden="true"></i> Code
-                  <img class="gh-badge" src="https://img.shields.io/github/stars/yuantianyu177/heft?style=flat&amp;label=%E2%98%85&amp;labelColor=315e8a&amp;color=315e8a" alt="stars" loading="lazy">
-                </a>
-                <button type="button" class="bibtex-copy" data-bibtex-key="heft2025" aria-label="Copy BibTeX for Denoise to Track">
-                  <i class="fa fa-copy" aria-hidden="true"></i> <span aria-live="polite">BibTeX</span>
-                </button>
-              </div>
+        <section class="pub-group" id="line-gaussians" aria-labelledby="line-gaussians-title">
+          <div class="pub-group__header reveal">
+            <div class="pub-group__text">
+              <div class="pub-group__eyebrow">Research line &middot; 2 works</div>
+              <h2 class="pub-group__title" id="line-gaussians-title">3D Gaussian Splatting &amp; Neural Rendering</h2>
+              <p class="pub-group__desc">Making 3D Gaussian Splatting geometrically accurate and easy to build on: regularizing Gaussians with pre-trained matching priors, and an open-source differentiable point-based rendering library.</p>
             </div>
           </div>
+          <div class="publications-container">
+            <div class="publication focus reveal" id="fds2025">
+              <div class="pub-image pub-compare" style="--pos: 50%;">
+                <img src="./images/FDS/cmp_2dgs_fds.jpg" alt="Rendered depth with 2DGS + FDS">
+                <img class="pub-compare__before" src="./images/FDS/cmp_2dgs.jpg" alt="Rendered depth with 2DGS">
+                <span class="pub-compare__label pub-compare__label--left" aria-hidden="true">2DGS</span>
+                <span class="pub-compare__label pub-compare__label--right" aria-hidden="true">+FDS</span>
+                <span class="pub-compare__handle" aria-hidden="true"></span>
+                <input class="pub-compare__range" type="range" min="0" max="100" value="50" aria-label="Drag to compare 2DGS and 2DGS + FDS depth">
+              </div>
+              <div class="pub-content">
+                <div class="pub-title">Flow Distillation Sampling: Regularizing 3D Gaussians with Pre-trained Matching Priors</div>
+                <div class="pub-authors">
+                  <u>Lin-Zhuo Chen*</u>, Kangjie Liu*, Youtian Lin, Zhihao Li, Siyu Zhu, Xun Cao, Yao Yao†
+                </div>
+                <div class="pub-venue"><span class="venue-tag">ICLR 2025</span></div>
+                <div class="pub-links">
+                  <a href="https://nju-3dv.github.io/projects/fds/fds.pdf">
+                    <i class="fa fa-file-lines" aria-hidden="true"></i> PDF
+                  </a>
+                  <a href="https://nju-3dv.github.io/projects/fds/">
+                    <i class="fas fa-home" aria-hidden="true"></i> Project
+                  </a>
+                  <a href="https://github.com/NJU-3DV/fds">
+                    <i class="fa fa-github" aria-hidden="true"></i> Code
+                    <span class="gh-stars" data-repo="NJU-3DV/fds" aria-label="66 GitHub stars"><i class="fa fa-star" aria-hidden="true"></i><span class="gh-stars__count">66</span></span>
+                  </a>
+                  <button type="button" class="bibtex-copy" data-bibtex-key="fds2025" aria-label="Copy BibTeX for Flow Distillation Sampling">
+                    <i class="fa fa-copy" aria-hidden="true"></i> <span aria-live="polite">BibTeX</span>
+                  </button>
+                </div>
+              </div>
+            </div>
 
-          <div class="publication focus reveal" id="fds2025">
-            <div class="pub-image">
-              <img src="./images/FDS/FDS.png" alt="Flow Distillation Sampling">
-            </div>
-            <div class="pub-content">
-              <div class="pub-title">Flow Distillation Sampling: Regularizing 3D Gaussians with Pre-trained Matching Priors</div>
-              <div class="pub-authors">
-                <u>Lin-Zhuo Chen*</u>, Kangjie Liu*, Youtian Lin, Zhihao Li, Siyu Zhu, Xun Cao, Yao Yao†
+            <div class="publication reveal" id="pointrix2024">
+              <div class="pub-image pub-image--contain">
+                <img src="./images/Pointrix/logo.png" alt="Pointrix">
               </div>
-              <div class="pub-venue"><span class="venue-tag">ICLR 2025</span></div>
-              <div class="pub-links">
-                <a href="https://nju-3dv.github.io/projects/fds/fds.pdf">
-                  <i class="fa fa-file-lines" aria-hidden="true"></i> PDF
-                </a>
-                <a href="https://nju-3dv.github.io/projects/fds/">
-                  <i class="fas fa-home" aria-hidden="true"></i> Project
-                </a>
-                <a href="https://github.com/NJU-3DV/fds">
-                  <i class="fa fa-github" aria-hidden="true"></i> Code
-                  <img class="gh-badge" src="https://img.shields.io/github/stars/NJU-3DV/fds?style=flat&amp;label=%E2%98%85&amp;labelColor=315e8a&amp;color=315e8a" alt="stars" loading="lazy">
-                </a>
-                <button type="button" class="bibtex-copy" data-bibtex-key="fds2025" aria-label="Copy BibTeX for Flow Distillation Sampling">
-                  <i class="fa fa-copy" aria-hidden="true"></i> <span aria-live="polite">BibTeX</span>
-                </button>
+              <div class="pub-content">
+                <div class="pub-title">Pointrix: A differentiable point-based rendering library supporting 3D Gaussian Splatting and beyond</div>
+                <div class="pub-authors">
+                  Open Source Project
+                </div>
+                <div class="pub-venue"><span class="venue-tag venue-tag--preprint">Software 2024</span></div>
+                <div class="pub-links">
+                  <a href="https://github.com/pointrix-project/pointrix">
+                    <i class="fa fa-file-lines" aria-hidden="true"></i> PDF (Coming soon)
+                  </a>
+                  <a href="https://pointrix-project.github.io/pointrix/">
+                    <i class="fas fa-home" aria-hidden="true"></i> Document
+                  </a>
+                  <a href="https://github.com/pointrix-project/pointrix">
+                    <i class="fa fa-github" aria-hidden="true"></i> Code
+                    <span class="gh-stars" data-repo="pointrix-project/pointrix" aria-label="220 GitHub stars"><i class="fa fa-star" aria-hidden="true"></i><span class="gh-stars__count">220</span></span>
+                  </a>
+                </div>
               </div>
             </div>
           </div>
+        </section>
 
-          <div class="publication reveal" id="pointrix2024">
-            <div class="pub-image pub-image--contain">
-              <img src="./images/Pointrix/logo.png" alt="Pointrix">
-            </div>
-            <div class="pub-content">
-              <div class="pub-title">Pointrix: A differentiable point-based rendering library supporting 3D Gaussian Splatting and beyond</div>
-              <div class="pub-authors">
-                Open Source Project
-              </div>
-              <div class="pub-venue"><span class="venue-tag venue-tag--preprint">Software 2024</span></div>
-              <div class="pub-links">
-                <a href="https://github.com/pointrix-project/pointrix">
-                  <i class="fa fa-file-lines" aria-hidden="true"></i> PDF (Coming soon)
-                </a>
-                <a href="https://pointrix-project.github.io/pointrix/">
-                  <i class="fas fa-home" aria-hidden="true"></i> Document
-                </a>
-                <a href="https://github.com/pointrix-project/pointrix">
-                  <i class="fa fa-github" aria-hidden="true"></i> Code
-                  <img class="gh-badge" src="https://img.shields.io/github/stars/pointrix-project/pointrix?style=flat&amp;label=%E2%98%85&amp;labelColor=315e8a&amp;color=315e8a" alt="stars" loading="lazy">
-                </a>
-              </div>
+        <section class="pub-group" id="line-segmentation" aria-labelledby="line-segmentation-title">
+          <div class="pub-group__header reveal">
+            <div class="pub-group__text">
+              <div class="pub-group__eyebrow">Research line &middot; 2 works</div>
+              <h2 class="pub-group__title" id="line-segmentation-title">Spatial Semantic Intelligence</h2>
+              <p class="pub-group__desc">Understanding <em>what</em> is <em>where</em>: grounding semantics in spatial geometry and in human intent. SGNet injects depth geometry into convolution for real-time RGB-D semantic segmentation, and First Click Attention turns sparse user clicks into precise masks &mdash; early steps toward the promptable, spatially grounded perception that multimodal LLMs rely on to connect language with the physical world.</p>
             </div>
           </div>
+          <div class="publications-container">
+            <div class="publication focus reveal" id="sgnet2021">
+              <div class="pub-image">
+                <img src="./images/SGNet/thumb.jpg" alt="SGNet: RGB, depth and semantic segmentation">
+              </div>
+              <div class="pub-content">
+                <div class="pub-title">Spatial Information Guided Convolution for Real-Time RGBD Semantic Segmentation</div>
+                <div class="pub-authors">
+                  <u>Lin-Zhuo Chen</u>, Zheng Lin, Ziqin Wang, Yong-Liang Yang, Ming-Ming Cheng
+                </div>
+                <div class="pub-venue"><span class="venue-tag">IEEE TIP 2021</span></div>
+                <div class="pub-links">
+                  <a href="https://arxiv.org/abs/2004.04534">
+                    <i class="fa fa-file-lines" aria-hidden="true"></i> PDF
+                  </a>
+                  <a href="https://github.com/LinZhuoChen/SGNet">
+                    <i class="fa fa-github" aria-hidden="true"></i> Code
+                    <span class="gh-stars" data-repo="LinZhuoChen/SGNet" aria-label="48 GitHub stars"><i class="fa fa-star" aria-hidden="true"></i><span class="gh-stars__count">48</span></span>
+                  </a>
+                  <button type="button" class="bibtex-copy" data-bibtex-key="sgnet2021" aria-label="Copy BibTeX for Spatial Information Guided Convolution">
+                    <i class="fa fa-copy" aria-hidden="true"></i> <span aria-live="polite">BibTeX</span>
+                  </button>
+                </div>
+              </div>
+            </div>
 
-          <div class="publication focus reveal" id="sgnet2021">
-            <div class="pub-image">
-              <img src="./images/SGNet/s_conv1.png" alt="SGNet">
-            </div>
-            <div class="pub-content">
-              <div class="pub-title">Spatial Information Guided Convolution for Real-Time RGBD Semantic Segmentation</div>
-              <div class="pub-authors">
-                <u>Lin-Zhuo Chen</u>, Zheng Lin, Ziqin Wang, Yong-Liang Yang, Ming-Ming Cheng
+            <div class="publication reveal" id="fclick2020">
+              <div class="pub-image">
+                <img src="./images/fclick/fclick_net.png" alt="FClick">
               </div>
-              <div class="pub-venue"><span class="venue-tag">IEEE TIP 2021</span></div>
-              <div class="pub-links">
-                <a href="https://arxiv.org/abs/2004.04534">
-                  <i class="fa fa-file-lines" aria-hidden="true"></i> PDF
-                </a>
-                <a href="https://github.com/LinZhuoChen/SGNet">
-                  <i class="fa fa-github" aria-hidden="true"></i> Code
-                  <img class="gh-badge" src="https://img.shields.io/github/stars/LinZhuoChen/SGNet?style=flat&amp;label=%E2%98%85&amp;labelColor=315e8a&amp;color=315e8a" alt="stars" loading="lazy">
-                </a>
-                <button type="button" class="bibtex-copy" data-bibtex-key="sgnet2021" aria-label="Copy BibTeX for Spatial Information Guided Convolution">
-                  <i class="fa fa-copy" aria-hidden="true"></i> <span aria-live="polite">BibTeX</span>
-                </button>
+              <div class="pub-content">
+                <div class="pub-title">Interactive Image Segmentation with First Click Attention</div>
+                <div class="pub-authors">
+                  Zheng Lin, Zhao Zhang, <u>Lin-Zhuo Chen</u>, Ming-Ming Cheng, Shao-Ping Lu
+                </div>
+                <div class="pub-venue"><span class="venue-tag">CVPR 2020</span></div>
+                <div class="pub-links">
+                  <a href="https://openaccess.thecvf.com/content_CVPR_2020/papers/Lin_Interactive_Image_Segmentation_With_First_Click_Attention_CVPR_2020_paper.pdf">
+                    <i class="fa fa-file-lines" aria-hidden="true"></i> PDF
+                  </a>
+                  <a href="https://www.lin-zheng.com/fclick/">
+                    <i class="fas fa-home" aria-hidden="true"></i> Project
+                  </a>
+                  <a href="https://github.com/frazerlin/fcanet">
+                    <i class="fa fa-github" aria-hidden="true"></i> Code
+                    <span class="gh-stars" data-repo="frazerlin/fcanet" aria-label="91 GitHub stars"><i class="fa fa-star" aria-hidden="true"></i><span class="gh-stars__count">91</span></span>
+                  </a>
+                  <button type="button" class="bibtex-copy" data-bibtex-key="fclick2020" aria-label="Copy BibTeX for First Click Attention">
+                    <i class="fa fa-copy" aria-hidden="true"></i> <span aria-live="polite">BibTeX</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
+        </section>
 
-          <div class="publication reveal" id="fclick2020">
-            <div class="pub-image">
-              <img src="./images/fclick/fclick_net.png" alt="FClick">
+        <section class="pub-group" id="line-video" aria-labelledby="line-video-title">
+          <div class="pub-group__header reveal">
+            <div class="pub-group__text">
+              <div class="pub-group__eyebrow">Research line &middot; 2 works</div>
+              <h2 class="pub-group__title" id="line-video-title">Video for 3D: Data &amp; Correspondence</h2>
+              <p class="pub-group__desc">Learning spatial understanding from video: a large-scale video dataset with camera and depth annotations, and video diffusion priors for robust point tracking.</p>
             </div>
-            <div class="pub-content">
-              <div class="pub-title">Interactive Image Segmentation with First Click Attention</div>
-              <div class="pub-authors">
-                Zheng Lin, Zhao Zhang, <u>Lin-Zhuo Chen</u>, Ming-Ming Cheng, Shao-Ping Lu
+          </div>
+          <div class="publications-container">
+            <div class="publication reveal" id="svid2025">
+              <div class="pub-image">
+                <video src="./images/svid/teaser.mp4" poster="./images/svid/poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="SpatialVID sample clips"></video>
               </div>
-              <div class="pub-venue"><span class="venue-tag">CVPR 2020</span></div>
-              <div class="pub-links">
-                <a href="https://openaccess.thecvf.com/content_CVPR_2020/papers/Lin_Interactive_Image_Segmentation_With_First_Click_Attention_CVPR_2020_paper.pdf">
-                  <i class="fa fa-file-lines" aria-hidden="true"></i> PDF
-                </a>
-                <a href="https://www.lin-zheng.com/fclick/">
-                  <i class="fas fa-home" aria-hidden="true"></i> Project
-                </a>
-                <a href="https://github.com/frazerlin/fcanet">
-                  <i class="fa fa-github" aria-hidden="true"></i> Code
-                  <img class="gh-badge" src="https://img.shields.io/github/stars/frazerlin/fcanet?style=flat&amp;label=%E2%98%85&amp;labelColor=315e8a&amp;color=315e8a" alt="stars" loading="lazy">
-                </a>
-                <button type="button" class="bibtex-copy" data-bibtex-key="fclick2020" aria-label="Copy BibTeX for First Click Attention">
-                  <i class="fa fa-copy" aria-hidden="true"></i> <span aria-live="polite">BibTeX</span>
-                </button>
+              <div class="pub-content">
+                <div class="pub-title">SpatialVID: A Large-Scale Video Dataset with Spatial Annotations</div>
+                <div class="pub-authors">
+                  Jiahao Wang*, Yufeng Yuan*, Rujie Zheng*, Youtian Lin, Jian Gao, <u>Lin-Zhuo Chen</u>, Yajie Bao, Yi Zhang, Chang Zeng, Yanxi Zhou, Xiaoxiao Long, Hao Zhu, Zhaoxiang Zhang, Xun Cao, Yao Yao†
+                </div>
+                <div class="pub-venue"><span class="venue-tag">CVPR 2026</span></div>
+                <div class="pub-links">
+                  <a href="https://arxiv.org/pdf/2509.09676">
+                    <i class="fa fa-file-lines" aria-hidden="true"></i> PDF
+                  </a>
+                  <a href="https://nju-3dv.github.io/projects/SpatialVID/">
+                    <i class="fas fa-home" aria-hidden="true"></i> Project
+                  </a>
+                  <a href="https://github.com/NJU-3DV/spatialVID">
+                    <i class="fa fa-github" aria-hidden="true"></i> Code
+                    <span class="gh-stars" data-repo="NJU-3DV/spatialVID" aria-label="617 GitHub stars"><i class="fa fa-star" aria-hidden="true"></i><span class="gh-stars__count">617</span></span>
+                  </a>
+                  <button type="button" class="bibtex-copy" data-bibtex-key="svid2025" aria-label="Copy BibTeX for SpatialVID">
+                    <i class="fa fa-copy" aria-hidden="true"></i> <span aria-live="polite">BibTeX</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="publication reveal" id="heft2025">
+              <div class="pub-image">
+                <img src="./images/heft/thumb.jpg" alt="Denoise to Track: point tracks on a jumping horse">
+              </div>
+              <div class="pub-content">
+                <div class="pub-title">Denoise to Track: Harnessing Video Diffusion Priors for Robust Correspondence</div>
+                <div class="pub-authors">
+                  Tianyu Yuan, Yuanbo Yang, <u>Lin-Zhuo Chen</u>, Yao Yao†, Zhuzhong Qian†
+                </div>
+                <div class="pub-venue"><span class="venue-tag venue-tag--preprint">arXiv 2025</span></div>
+                <div class="pub-links">
+                  <a href="https://arxiv.org/abs/2512.04619">
+                    <i class="fa fa-file-lines" aria-hidden="true"></i> PDF
+                  </a>
+                  <a href="https://yuantianyu177.github.io/heft_page/">
+                    <i class="fas fa-home" aria-hidden="true"></i> Project
+                  </a>
+                  <a href="https://github.com/yuantianyu177/heft">
+                    <i class="fa fa-github" aria-hidden="true"></i> Code
+                    <span class="gh-stars" data-repo="yuantianyu177/heft" aria-label="9 GitHub stars"><i class="fa fa-star" aria-hidden="true"></i><span class="gh-stars__count">9</span></span>
+                  </a>
+                  <button type="button" class="bibtex-copy" data-bibtex-key="heft2025" aria-label="Copy BibTeX for Denoise to Track">
+                    <i class="fa fa-copy" aria-hidden="true"></i> <span aria-live="polite">BibTeX</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        </section>
 
         <!-- * Blog -->
         <h1 id="blog" class="reveal">Blog</h1>
@@ -382,6 +499,19 @@
       const bibtexEntries = Object.freeze({
         'lingbotmap-conference': lingbotMapBibtex,
         'lingbotmap-report': lingbotMapBibtex,
+        // TODO: replace with the official citation once the arXiv version is out.
+        lingbotmapv2: `@techreport{chen2026lingbotmapv2,
+  title={Reconsolidatable Streaming 3D Reconstruction},
+  author={Chen, Yihang and Chen, Lin-Zhuo and Gao, Jian and Dong, Jiacheng and Yao, Yao and Xue, Nan and Zhu, Xing and Shen, Yujun and Xu, Yinghao},
+  institution={Robbyant, Ant Group},
+  year={2026}
+}`,
+        map2slam2026: `@article{gao2026map2slam,
+  title={Map2SLAM: From Streaming Map Prediction to Real-Time SLAM},
+  author={Gao, Jian and Chen, Lin-Zhuo and Chen, Yihang and Chen, Jiagang and Dong, Jiacheng and Cao, Xun and Xue, Nan and Xu, Yinghao and Yao, Yao},
+  journal={arXiv preprint arXiv:2611.11169},
+  year={2026}
+}`,
         svid2025: `@article{wang2025spatialvid,
   title={Spatialvid: A large-scale video dataset with spatial annotations},
   author={Wang, Jiahao and Yuan, Yufeng and Zheng, Rujie and Lin, Youtian and Gao, Jian and Chen, Lin-Zhuo and Bao, Yajie and Zhang, Yi and Zeng, Chang and Zhou, Yanxi and others},
@@ -491,6 +621,67 @@
 
     <!-- Scroll Reveal + Counter Animation -->
     <script>
+      // GitHub stars: counts are baked into the HTML and refreshed from the
+      // GitHub API at most once a day per visitor (cached in localStorage).
+      (function refreshStars() {
+        const els = [...document.querySelectorAll('.gh-stars[data-repo]')];
+        const format = (n) => n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(n);
+        const apply = (repo, n) => els.filter((el) => el.dataset.repo === repo).forEach((el) => {
+          el.querySelector('.gh-stars__count').textContent = format(n);
+          el.setAttribute('aria-label', n + ' GitHub stars');
+        });
+        const DAY = 24 * 60 * 60 * 1000;
+        [...new Set(els.map((el) => el.dataset.repo))].forEach((repo) => {
+          const key = 'gh-stars:' + repo;
+          try {
+            const cached = JSON.parse(localStorage.getItem(key) || 'null');
+            if (cached && Date.now() - cached.t < DAY) { apply(repo, cached.n); return; }
+          } catch (error) { /* ignore bad cache */ }
+          fetch('https://api.github.com/repos/' + repo)
+            .then((res) => (res.ok ? res.json() : null))
+            .then((data) => {
+              if (!data || typeof data.stargazers_count !== 'number') return;
+              apply(repo, data.stargazers_count);
+              try { localStorage.setItem(key, JSON.stringify({ n: data.stargazers_count, t: Date.now() })); } catch (error) { /* storage full */ }
+            })
+            .catch(() => { /* keep the baked-in number */ });
+        });
+      })();
+
+      // Before/after comparison sliders
+      // Pointer drag works anywhere on the image (mouse, pen, touch);
+      // the hidden range input keeps it keyboard-accessible.
+      document.querySelectorAll('.pub-compare').forEach((box) => {
+        const range = box.querySelector('.pub-compare__range');
+        const setPos = (value) => {
+          const pos = Math.min(100, Math.max(0, value));
+          range.value = String(Math.round(pos));
+          box.style.setProperty('--pos', pos + '%');
+        };
+        const fromPointer = (event) => {
+          const rect = box.getBoundingClientRect();
+          setPos(((event.clientX - rect.left) / rect.width) * 100);
+        };
+
+        box.addEventListener('pointerdown', (event) => {
+          try { box.setPointerCapture(event.pointerId); } catch (error) { /* synthetic pointer */ }
+          box.classList.add('is-dragging');
+          fromPointer(event);
+        });
+        box.addEventListener('pointermove', (event) => {
+          if (box.hasPointerCapture(event.pointerId)) fromPointer(event);
+        });
+        const stop = (event) => {
+          if (box.hasPointerCapture(event.pointerId)) box.releasePointerCapture(event.pointerId);
+          box.classList.remove('is-dragging');
+        };
+        box.addEventListener('pointerup', stop);
+        box.addEventListener('pointercancel', stop);
+
+        range.addEventListener('input', () => setPos(Number(range.value)));
+        setPos(Number(range.value));
+      });
+
       // Scroll Reveal with stagger for publication cards
       const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
