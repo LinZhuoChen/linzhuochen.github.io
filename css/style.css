@@ -1115,12 +1115,11 @@ h2.pub-group__title {
   color: var(--color-text-muted);
 }
 
-/* GitHub star count: amber star chip next to "Code" */
-.pub-links .gh-stars {
+/* GitHub star count: amber star chip (next to "Code", and in group highlights) */
+.gh-stars {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  margin-left: 7px;
   padding: 2px 8px 2px 7px;
   border-radius: 999px;
   background: #fdf1d3;
@@ -1134,29 +1133,67 @@ h2.pub-group__title {
   transition: background var(--transition-fast), border-color var(--transition-fast);
 }
 
+.pub-links .gh-stars {
+  margin-left: 7px;
+}
+
+.gh-stars i,
 .pub-links a .gh-stars i {
   margin: 0;
   font-size: 10.5px;
   color: #e0a100;
 }
 
-.pub-links a:hover .gh-stars {
+a:hover .gh-stars,
+a.gh-stars:hover {
   background: #fbe7b5;
   border-color: #e9c46a;
 }
 
-[data-theme="dark"] .pub-links .gh-stars {
+.gh-stars__label {
+  font-weight: 500;
+  margin-left: 2px;
+}
+
+a.gh-stars:link,
+a.gh-stars:visited {
+  color: #7a5200;
+}
+
+.gh-stars--lg {
+  padding: 5px 10px 5px 9px;
+  font-size: 11.5px;
+  line-height: 1;
+}
+
+[data-theme="dark"] .gh-stars {
   background: rgba(240, 180, 40, 0.14);
   border-color: rgba(240, 180, 40, 0.32);
   color: #f2c75c;
 }
 
+[data-theme="dark"] a.gh-stars:link,
+[data-theme="dark"] a.gh-stars:visited {
+  color: #f2c75c;
+}
+
+[data-theme="dark"] .gh-stars i,
 [data-theme="dark"] .pub-links a .gh-stars i {
   color: #f2b820;
 }
 
-[data-theme="dark"] .pub-links a:hover .gh-stars {
+[data-theme="dark"] a:hover .gh-stars,
+[data-theme="dark"] a.gh-stars:hover {
   background: rgba(240, 180, 40, 0.22);
+}
+
+/* Achievement chips under a research-line intro */
+.pub-group__highlights {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
 }
 
 .pub-description {

@@ -106,7 +106,12 @@
             <div class="pub-group__text">
               <div class="pub-group__eyebrow">Research line &middot; 3 works</div>
               <h2 class="pub-group__title" id="line-streaming-title">LingBot-Map series: Streaming 3D Reconstruction</h2>
-              <p class="pub-group__desc">Geometric foundation models that reconstruct the world as it streams in. LingBot-Map predicts camera poses and dense geometry frame by frame, its successor corrects drift inside the model through context reconsolidation, and Map2SLAM is a SLAM harness system built on the frozen model.</p>
+              <p class="pub-group__desc">Streaming 3D foundation models that reconstruct the world as it is captured, extended with in-model drift correction and a real-time SLAM harness system.</p>
+              <div class="pub-group__highlights">
+                <span class="venue-tag venue-tag--best"><i class="fa fa-trophy" aria-hidden="true"></i> ECCV 2026 Best Paper Award Candidate &middot; 10 / 10,473</span>
+                <span class="venue-tag venue-tag--honor">ECCV 2026 Oral</span>
+                <a class="gh-stars gh-stars--lg" href="https://github.com/Robbyant/lingbot-map" data-repo="Robbyant/lingbot-map" aria-label="19145 GitHub stars"><i class="fa fa-star" aria-hidden="true"></i><span class="gh-stars__count">19,145</span><span class="gh-stars__label">GitHub stars</span></a>
+              </div>
             </div>
             <div class="pub-group__media">
               <video src="./images/lingbot-map-v2/series.mp4" poster="./images/lingbot-map-v2/series.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Streaming reconstruction of a large urban scene with loop correction"></video>
@@ -162,7 +167,7 @@
                     <div class="pub-venue">
                       <span class="venue-tag">ECCV 2026</span>
                       <span class="venue-tag venue-tag--honor">Oral (Long)</span>
-                      <span class="venue-tag venue-tag--best"><i class="fa fa-trophy" aria-hidden="true"></i> Best Paper Candidate</span>
+                      <span class="venue-tag venue-tag--best"><i class="fa fa-trophy" aria-hidden="true"></i> Best Paper Award Candidate</span>
                       <span class="venue-note">10 / 10,473 = 0.095%</span>
                     </div>
                   </div>
@@ -185,7 +190,7 @@
                   </a>
                   <a href="https://github.com/Robbyant/lingbot-map">
                     <i class="fa fa-github" aria-hidden="true"></i> Code
-                    <span class="gh-stars" data-repo="Robbyant/lingbot-map" aria-label="19145 GitHub stars"><i class="fa fa-star" aria-hidden="true"></i><span class="gh-stars__count">19.1k</span></span>
+                    <span class="gh-stars" data-repo="Robbyant/lingbot-map" aria-label="19145 GitHub stars"><i class="fa fa-star" aria-hidden="true"></i><span class="gh-stars__count">19,145</span></span>
                   </a>
                   <a href="https://huggingface.co/robbyant/lingbot-map">
                     <i class="fa fa-cube" aria-hidden="true"></i> Model
@@ -470,16 +475,25 @@
 
     <!-- BibTeX Copy Script -->
     <script>
-      // TODO: switch the conference entry to the ECCV 2026 BibTeX once proceedings are out.
-      const lingbotMapBibtex = `@article{chen2026lingbotmap,
+      // Conference version (ECCV 2026 proceedings).
+      const lingbotMapConferenceBibtex = `@inproceedings{chen2026geometric,
+  title={Geometric context transformer for streaming 3d reconstruction},
+  author={Chen, Lin-Zhuo and Gao, Jian and Zhang, Shangzhan and Chen, Yihang and Xue, Nan and Wang, Jianyuan and Rupprecht, Christian and Cao, Xun and Zhu, Xing and Shen, Yujun and others},
+  booktitle={European Conference on Computer Vision},
+  pages={293--314},
+  year={2026},
+  organization={Springer}
+}`;
+      // Technical report version (arXiv 2604.14141).
+      const lingbotMapReportBibtex = `@article{chen2026lingbotmap,
   title={LingBot-Map: Geometric Context Transformer for Streaming 3D Reconstruction},
   author={Chen, Lin-Zhuo and Gao, Jian and Zhang, Shangzhan and Chen, Yihang and Cheng, Ka Leong and Sun, Yipengjing and Hu, Liangxiao and Xue, Nan and Zhu, Xing and Shen, Yujun and Yao, Yao and Xu, Yinghao},
   journal={arXiv preprint arXiv:2604.14141},
   year={2026}
 }`;
       const bibtexEntries = Object.freeze({
-        'lingbotmap-conference': lingbotMapBibtex,
-        'lingbotmap-report': lingbotMapBibtex,
+        'lingbotmap-conference': lingbotMapConferenceBibtex,
+        'lingbotmap-report': lingbotMapReportBibtex,
         // TODO: replace with the official citation once the arXiv version is out.
         lingbotmapv2: `@techreport{chen2026lingbotmapv2,
   title={Reconsolidatable Streaming 3D Reconstruction},
@@ -602,30 +616,31 @@
 
     <!-- Scroll Reveal + Counter Animation -->
     <script>
-      // GitHub stars: counts are baked into the HTML and refreshed from the
-      // GitHub API at most once a day per visitor (cached in localStorage).
+      // GitHub stars: a baked-in count is shown first, then refreshed from the
+      // GitHub API. Results are cached in localStorage for 10 minutes so
+      // repeated reloads stay well under the API's 60 requests/hour limit.
       (function refreshStars() {
         const els = [...document.querySelectorAll('.gh-stars[data-repo]')];
-        const format = (n) => n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(n);
+        const format = (n) => n.toLocaleString('en-US');
         const apply = (repo, n) => els.filter((el) => el.dataset.repo === repo).forEach((el) => {
           el.querySelector('.gh-stars__count').textContent = format(n);
           el.setAttribute('aria-label', n + ' GitHub stars');
         });
-        const DAY = 24 * 60 * 60 * 1000;
+        const TTL = 10 * 60 * 1000;
         [...new Set(els.map((el) => el.dataset.repo))].forEach((repo) => {
           const key = 'gh-stars:' + repo;
-          try {
-            const cached = JSON.parse(localStorage.getItem(key) || 'null');
-            if (cached && Date.now() - cached.t < DAY) { apply(repo, cached.n); return; }
-          } catch (error) { /* ignore bad cache */ }
-          fetch('https://api.github.com/repos/' + repo)
+          let cached = null;
+          try { cached = JSON.parse(localStorage.getItem(key) || 'null'); } catch (error) { /* ignore bad cache */ }
+          if (cached && typeof cached.n === 'number') apply(repo, cached.n);
+          if (cached && Date.now() - cached.t < TTL) return;
+          fetch('https://api.github.com/repos/' + repo, { cache: 'no-store' })
             .then((res) => (res.ok ? res.json() : null))
             .then((data) => {
               if (!data || typeof data.stargazers_count !== 'number') return;
               apply(repo, data.stargazers_count);
               try { localStorage.setItem(key, JSON.stringify({ n: data.stargazers_count, t: Date.now() })); } catch (error) { /* storage full */ }
             })
-            .catch(() => { /* keep the baked-in number */ });
+            .catch(() => { /* keep the baked-in / cached number */ });
         });
       })();
 
