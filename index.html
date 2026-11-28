@@ -6,7 +6,7 @@
     <title>Lin-Zhuo Chen</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Noto+Sans+SC:wght@500;600&display=swap" rel="stylesheet">
     <link href="./css/style.css" rel="stylesheet" media="all" type="text/css"/>
     <link href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons/css/academicons.min.css" rel="stylesheet"/>
     <link rel="icon" type="image/png" href="./images/icons/logo.png">
@@ -81,14 +81,11 @@
                 Previously, I was a <strong>master student</strong> at <a href="https://www.nankai.edu.cn/">Nankai University</a>,
                 supervised by <a href="https://mmcheng.net/">Prof. Ming-Ming Cheng</a>.
               </p>
+              <p>
+                My research interests lie in <strong>3D foundation models</strong> and <strong>spatial intelligence</strong>:
+                while building 3D foundation models, I aim to ground LLMs in the physical world.
+              </p>
               <p class="bio-note">Constructive discussions and collaborations are always welcome. Feel free to reach out via email.</p>
-            </div>
-            <!-- Research interests as inline chips -->
-            <div class="interests-row">
-              <h3 class="interests-heading">Interests</h3>
-              <ul class="interests-list">
-                <li>3D Foundation Models</li>
-              </ul>
             </div>
           </div>
         </div>
@@ -109,7 +106,7 @@
             <div class="pub-group__text">
               <div class="pub-group__eyebrow">Research line &middot; 3 works</div>
               <h2 class="pub-group__title" id="line-streaming-title">LingBot-Map series: Streaming 3D Reconstruction</h2>
-              <p class="pub-group__desc">A line of geometric foundation models that reconstruct the world as it streams in. LingBot-Map predicts camera poses and dense geometry from incoming RGB frames, and its successor adds geometric context reconsolidation so drift is corrected inside the model. Map2SLAM is a SLAM harness system for the LingBot-Map model: the frozen model serves as its geometry engine for real-time tracking, loop closure and trajectory correction.</p>
+              <p class="pub-group__desc">Geometric foundation models that reconstruct the world as it streams in. LingBot-Map predicts camera poses and dense geometry frame by frame, its successor corrects drift inside the model through context reconsolidation, and Map2SLAM is a SLAM harness system built on the frozen model.</p>
             </div>
             <div class="pub-group__media">
               <video src="./images/lingbot-map-v2/series.mp4" poster="./images/lingbot-map-v2/series.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Streaming reconstruction of a large urban scene with loop correction"></video>
@@ -274,8 +271,8 @@
             </div>
 
             <div class="publication reveal" id="pointrix2024">
-              <div class="pub-image pub-image--contain">
-                <img src="./images/Pointrix/logo.png" alt="Pointrix">
+              <div class="pub-image">
+                <img src="./images/Pointrix/thumb_dark.jpg" alt="Pointrix">
               </div>
               <div class="pub-content">
                 <div class="pub-title">Pointrix: A differentiable point-based rendering library supporting 3D Gaussian Splatting and beyond</div>
@@ -284,9 +281,6 @@
                 </div>
                 <div class="pub-venue"><span class="venue-tag venue-tag--preprint">Software 2024</span></div>
                 <div class="pub-links">
-                  <a href="https://github.com/pointrix-project/pointrix">
-                    <i class="fa fa-file-lines" aria-hidden="true"></i> PDF (Coming soon)
-                  </a>
                   <a href="https://pointrix-project.github.io/pointrix/">
                     <i class="fas fa-home" aria-hidden="true"></i> Document
                   </a>
@@ -415,9 +409,6 @@
                   <a href="https://arxiv.org/abs/2512.04619">
                     <i class="fa fa-file-lines" aria-hidden="true"></i> PDF
                   </a>
-                  <a href="https://yuantianyu177.github.io/heft_page/">
-                    <i class="fas fa-home" aria-hidden="true"></i> Project
-                  </a>
                   <a href="https://github.com/yuantianyu177/heft">
                     <i class="fa fa-github" aria-hidden="true"></i> Code
                     <span class="gh-stars" data-repo="yuantianyu177/heft" aria-label="9 GitHub stars"><i class="fa fa-star" aria-hidden="true"></i><span class="gh-stars__count">9</span></span>
@@ -431,27 +422,17 @@
           </div>
         </section>
 
-        <!-- * Blog -->
-        <h1 id="blog" class="reveal">Blog</h1>
-        <p class="section-intro reveal">
-          Notes on research, tools, and what I'm thinking about — written when the thought is worth keeping.
-        </p>
-        <div class="post-grid reveal">
-          <a class="post-card" href="./post.html?p=welcome">
-            <div class="post-card__meta">
-              <span class="post-card__date">May 14, 2026</span>
-              <span class="post-card__tag post-card__tag--meta">Meta</span>
-            </div>
-            <div class="post-card__body">
-              <h3 class="post-card__title">Hello, world: starting this blog</h3>
-              <p class="post-card__summary">
-                Why I'm setting up a writing corner on my homepage — and what to expect here.
-              </p>
-              <span class="post-card__read">Read post <span class="arrow">›</span></span>
-            </div>
+        <!-- * Blog: one-line strip showing the latest post.
+             When there are more posts, restore a full section with
+             <a class="post-card"> cards (styles are still in style.css). -->
+        <section class="blog-strip reveal" id="blog" aria-label="Blog">
+          <span class="blog-strip__label">Blog</span>
+          <a class="blog-strip__link" href="./post.html?p=welcome">
+            <span class="blog-strip__date">May 14, 2026</span>
+            <span class="blog-strip__title">Hello, world: starting this blog</span>
+            <span class="arrow" aria-hidden="true">›</span>
           </a>
-          <!-- Add more <a class="post-card">…</a> here (date + tag in __meta, text in __body) -->
-        </div>
+        </section>
 
         <!-- Footer -->
         <footer class="site-footer">
