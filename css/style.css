@@ -755,6 +755,40 @@ h2.pub-group__title {
   max-width: 62ch;
 }
 
+/* Call-to-action link in a research-line header (e.g. live demo) */
+a.pub-group__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--line, var(--color-accent));
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+a.pub-group__cta:hover {
+  color: #ffffff;
+  background: color-mix(in srgb, var(--line, var(--color-accent)) 85%, #000);
+}
+
+a.pub-group__cta .arrow {
+  transition: transform var(--transition-fast);
+}
+
+a.pub-group__cta:hover .arrow {
+  transform: translateX(3px);
+}
+
+[data-theme="dark"] a.pub-group__cta,
+[data-theme="dark"] a.pub-group__cta:hover {
+  color: #08262e;
+}
+
 .pub-group__media {
   position: relative;
   border-radius: var(--radius-lg);
